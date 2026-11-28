@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: http:;" />
+  <link rel="stylesheet" href="style.css" />
+  <title>Kraken</title>
+</head>
+<body data-theme="dark">
+  <div id="shell">
+    <aside id="sidebar">
+      <div id="workspaces" class="hidden"></div>
+      <div id="apps"></div>
+      <button id="add-btn" title="Add app (⌘T)" aria-label="Add app">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+      <div class="rail-spacer"></div>
+      <div id="rail-actions">
+        <button id="dnd-btn" class="rail-btn" title="Do Not Disturb (⌘⇧D)" aria-label="Do Not Disturb">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button id="notif-btn" class="rail-btn" title="Notifications (⌘⇧N)" aria-label="Notifications">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span id="notif-dot" class="notif-dot hidden"></span>
+        </button>
+        <button id="settings-btn" class="rail-btn" title="Settings (⌘,)" aria-label="Settings">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <main id="stage">
+      <div id="empty">
+        <div class="empty-logo">🐝</div>
+        <h1>Kraken</h1>
+        <p>Your apps, beautifully separated.<br>Add the same app twice for two accounts — each fully isolated.</p>
+        <button id="empty-add" class="primary">Add your first app</button>
+        <div id="quick-add"></div>
+        <p class="empty-hint">Tip: press <kbd>⌘</kbd><kbd>K</kbd> any time to jump anywhere.</p>
+      </div>
+      <div id="webviews"></div>
+
+      <!-- Find in page (⌘F) -->
+      <div id="findbar" class="hidden">
+        <input id="find-input" placeholder="Find in page" autocomplete="off" />
+        <span id="find-count"></span>
+        <button id="find-prev" class="find-btn" title="Previous (⇧⏎)">‹</button>
+        <button id="find-next" class="find-btn" title="Next (⏎)">›</button>
+        <button id="find-close" class="find-btn" title="Close (esc)">✕</button>
+      </div>
+
+      <!-- Crash / failed-load recovery -->
+      <div id="view-error" class="hidden"></div>
+    </main>
+  </div>
+
+  <!-- Command palette -->
+  <div id="palette" class="overlay hidden">
+    <div class="palette-box">
+      <input id="palette-input" placeholder="Jump to an app or run a command…" autocomplete="off" />
+      <div id="palette-results"></div>
+    </div>
+  </div>
+
+  <!-- Add-app modal -->
+  <div id="modal" class="overlay hidden">
+    <div class="panel-card">
+      <header class="panel-head">
+        <h2>Add an app</h2>
+        <button class="icon-btn close" data-close="modal">✕</button>
+      </header>
+      <input id="catalog-search" class="field" placeholder="Search apps…" autocomplete="off" />
+      <div id="catalog"></div>
+      <div class="custom">
+        <h3>Add any website</h3>
+        <form id="custom-form">
+          <input id="custom-name" class="field" placeholder="Name" required />
+          <input id="custom-url" class="field" placeholder="example.com" required />
+          <button type="submit" class="primary">Add</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings slide-over -->
+  <div id="settings" class="slideover hidden">
+    <div class="slide-panel">
+      <header class="panel-head">
+        <h2>Settings</h2>
+        <button class="icon-btn close" data-close="settings">✕</button>
+      </header>
+      <div class="panel-body" id="settings-body"><!-- built by renderer --></div>
+    </div>
+  </div>
+
+  <!-- Per-app settings slide-over -->
+  <div id="app-settings" class="slideover hidden">
+    <div class="slide-panel">
+      <header class="panel-head">
+        <h2>App settings</h2>
+        <button class="icon-btn close" data-close="app-settings">✕</button>
+      </header>
+      <div class="panel-body" id="app-settings-body"><!-- built by renderer --></div>
+    </div>
+  </div>
+
+  <!-- Notification center slide-over -->
+  <div id="notif-center" class="slideover hidden">
+    <div class="slide-panel">
+      <header class="panel-head">
+        <h2>Notifications</h2>
+        <div class="head-actions">
+          <button id="notif-clear" class="text-btn">Clear all</button>
+          <button class="icon-btn close" data-close="notif-center">✕</button>
+        </div>
+      </header>
+      <div class="panel-body" id="notif-list"><!-- built by renderer --></div>
+    </div>
+  </div>
+
+  <!-- Context menu -->
+  <div id="ctx" class="hidden"></div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden"></div>
+
+  <script src="badge.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>

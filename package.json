@@ -1,0 +1,53 @@
+{
+  "name": "kraken",
+  "version": "1.0.0",
+  "description": "Kraken — a workspace browser for macOS (Wavebox-style)",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test 'test/*.test.js'",
+    "dist": "electron-builder --mac"
+  },
+  "build": {
+    "appId": "app.kraken.browser",
+    "productName": "Kraken",
+    "directories": {
+      "output": "dist"
+    },
+    "mac": {
+      "category": "public.app-category.productivity",
+      "identity": null,
+      "target": [
+        {
+          "target": "dir",
+          "arch": [
+            "arm64"
+          ]
+        },
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ],
+      "icon": "build/icon.icns"
+    },
+    "dmg": {
+      "writeUpdateInfo": false
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "renderer.js",
+      "catalog.json",
+      "style.css"
+    ]
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.0.0"
+  },
+  "license": "MIT"
+}
