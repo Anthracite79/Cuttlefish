@@ -143,13 +143,6 @@ function createWindow() {
 }
 
 app.whenReady().then(() => {
-  // One-time carry-over from the pre-rename Kraken data dir, so existing apps/settings survive.
-  try {
-    if (!fs.existsSync(STATE_FILE)) {
-      const old = path.join(app.getPath('appData'), 'kraken', 'kraken.json');
-      if (fs.existsSync(old)) { fs.mkdirSync(path.dirname(STATE_FILE), { recursive: true }); fs.copyFileSync(old, STATE_FILE); }
-    }
-  } catch (_) { /* fresh start is fine */ }
   buildMenu();
   createWindow();
   app.on('activate', () => { if (BrowserWindow.getAllWindows().length === 0) createWindow(); });
