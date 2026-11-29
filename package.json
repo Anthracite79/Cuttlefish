@@ -1,7 +1,7 @@
 {
-  "name": "kraken",
+  "name": "cuttlefish",
   "version": "1.0.0",
-  "description": "Kraken — a workspace browser for macOS (Wavebox-style)",
+  "description": "Cuttlefish — a workspace browser for macOS (Wavebox-style)",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
@@ -9,8 +9,8 @@
     "dist": "electron-builder --mac"
   },
   "build": {
-    "appId": "app.kraken.browser",
-    "productName": "Kraken",
+    "appId": "app.cuttlefish.browser",
+    "productName": "Cuttlefish",
     "directories": {
       "output": "dist"
     },

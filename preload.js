@@ -1,7 +1,7 @@
 const { contextBridge, ipcRenderer } = require('electron');
 const path = require('path');
 
-contextBridge.exposeInMainWorld('kraken', {
+contextBridge.exposeInMainWorld('cuttlefish', {
   // path the renderer attaches as each webview's guest preload (must be a file:// URL)
   guestPreload: 'file://' + path.join(__dirname, 'notify-preload.js'),
 

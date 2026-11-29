@@ -1,4 +1,4 @@
-// Injected into every web app (guest) so Kraken owns notifications instead of the OS.
+// Injected into every web app (guest) so Cuttlefish owns notifications instead of the OS.
 // Runs with contextIsolation:false so it can replace the page's own Notification API — the
 // same approach Ferdium/Rambox use. nodeIntegration stays OFF, so the page itself gets no Node;
 // only this trusted shim does. Every notification is routed to the main process, which applies

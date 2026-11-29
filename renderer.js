@@ -1,5 +1,5 @@
 'use strict';
-const HB = window.kraken;
+const HB = window.cuttlefish;
 const $ = (s) => document.querySelector(s);
 
 // ---------- tiny safe DOM hyperscript (never uses innerHTML) ----------
@@ -61,16 +61,16 @@ function timeAgo(ts) {
 }
 
 // ---------- state ----------
-const ACCENTS = ['#f5b301', '#ff6b6b', '#4dabf7', '#51cf66', '#cc5de8', '#ff922b', '#22b8cf', '#e64980'];
+const ACCENTS = ['#2DE2C5', '#ff6b6b', '#4dabf7', '#51cf66', '#cc5de8', '#ff922b', '#22b8cf', '#e64980'];
 function defaultState() {
   return {
     version: 2,
     settings: {
-      theme: 'system', accent: '#f5b301', sidebarPosition: 'left', showLabels: false,
+      theme: 'system', accent: '#2DE2C5', sidebarPosition: 'left', showLabels: false,
       dnd: false, dndSchedule: { enabled: false, from: '22:00', to: '08:00' },
       hibernateEnabled: true, hibernateMinutes: 30, launchAtLogin: false, spellcheck: true
     },
-    workspaces: [{ id: 'home', name: 'Home', color: '#f5b301' }],
+    workspaces: [{ id: 'home', name: 'Home', color: '#2DE2C5' }],
     activeWorkspace: 'home', apps: [], activeId: null
   };
 }
@@ -441,7 +441,7 @@ function renderSettings() {
   body.append(h('div', { class: 'section-title' }, 'General'));
   body.append(row('Launch at login', null, toggleCtl(s.launchAtLogin, (v) => { s.launchAtLogin = v; HB.setLoginItem(v); save(); })));
   body.append(row('Spellcheck', 'Applies to apps the next time they load.', toggleCtl(s.spellcheck, (v) => { s.spellcheck = v; save(); })));
-  body.append(h('div', { style: 'margin-top:22px' }, h('button', { class: 'danger-btn', onClick: resetAll }, 'Reset Kraken…')));
+  body.append(h('div', { style: 'margin-top:22px' }, h('button', { class: 'danger-btn', onClick: resetAll }, 'Reset Cuttlefish…')));
 }
 function deleteWorkspace(id) {
   if (state.workspaces.length <= 1) return;

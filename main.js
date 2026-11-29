@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const { mayNotify } = require('./notify-policy');
 
-const STATE_FILE = path.join(app.getPath('userData'), 'kraken.json');
+const STATE_FILE = path.join(app.getPath('userData'), 'cuttlefish.json');
 
 let mainWindow = null;
 
